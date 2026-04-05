@@ -31,7 +31,7 @@ Rules:
 export default function ChatInterface() {
   const { t } = useTranslation();
   const { language: lang, toggleLanguage, dir } = useLanguage();
-  
+
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -69,7 +69,7 @@ export default function ChatInterface() {
     try {
       // 1. RAG Retrieval (Done in Browser!)
       const knowledgeContext = retrieveContext(input);
-      
+
       const fullSystemPrompt = `
 ${AI_SYSTEM_PROMPT}
 
@@ -78,9 +78,14 @@ ${knowledgeContext}
 `;
 
       // 2. Map messages to ModelMessage format
-      const coreMessages: ModelMessage[] = currentMessages.map(m => ({
-        role: m.role as 'user' | 'assistant',
-        content: m.content
+      type AIMessage = {
+        role: 'user' | 'assistant';
+        content: string;
+      };
+
+      const coreMessages: AIMessage[] = currentMessages.map(m => ({
+        role: m.role,
+        content: m.content,
       }));
 
       // 3. Call AI Directly (Ollama Browser Access)
@@ -96,7 +101,7 @@ ${knowledgeContext}
 
       for await (const delta of textStream) {
         if (delta) {
-          setMessages(prev => prev.map(m => 
+          setMessages(prev => prev.map(m =>
             m.id === botMsgId ? { ...m, content: m.content + delta } : m
           ));
         }
@@ -104,11 +109,11 @@ ${knowledgeContext}
 
     } catch (error: unknown) {
       const errorMessage = error instanceof Error ? error.message : String(error);
-      setMessages(prev => [...prev, { 
-        id: Date.now().toString(), 
-        role: 'assistant', 
-        content: lang === 'en' 
-          ? `Connection error: ${errorMessage}. Make sure Ollama is running with OLLAMA_ORIGINS="*" if testing locally.` 
+      setMessages(prev => [...prev, {
+        id: Date.now().toString(),
+        role: 'assistant',
+        content: lang === 'en'
+          ? `Connection error: ${errorMessage}. Make sure Ollama is running with OLLAMA_ORIGINS="*" if testing locally.`
           : `خطأ في الاتصال: ${errorMessage}. تأكد من تشغيل Ollama مع OLLAMA_ORIGINS="*" إذا كنت تختبر محلياً.`
       }]);
     } finally {
@@ -126,7 +131,7 @@ ${knowledgeContext}
   if (!isMounted) return null;
 
   return (
-    <div 
+    <div
       dir={dir}
       className="flex flex-col h-full bg-white dark:bg-slate-900 overflow-hidden relative shadow-2xl rounded-2xl border border-slate-200 dark:border-slate-800 font-sans"
     >
@@ -151,7 +156,7 @@ ${knowledgeContext}
             </p>
           </div>
         </div>
-        
+
         <div className="flex items-center gap-2">
           <button
             onClick={toggleLanguage}
@@ -186,17 +191,17 @@ ${knowledgeContext}
                 m.role === 'user' ? "justify-end" : "justify-start"
               )}
             >
-              <div 
+              <div
                 className={clsx(
                   "max-w-[85%] flex flex-col gap-1.5",
                   m.role === 'user' ? "items-end" : "items-start"
                 )}
               >
-                <div 
+                <div
                   className={clsx(
                     "px-4 py-3 rounded-2xl shadow-md text-sm leading-relaxed whitespace-pre-wrap transition-colors",
-                    m.role === 'user' 
-                      ? "bg-indigo-600 text-white rounded-br-sm font-medium shadow-indigo-500/20" 
+                    m.role === 'user'
+                      ? "bg-indigo-600 text-white rounded-br-sm font-medium shadow-indigo-500/20"
                       : "bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 rounded-bl-sm border border-slate-100 dark:border-slate-700 shadow-slate-900/10"
                   )}
                 >
@@ -223,17 +228,17 @@ ${knowledgeContext}
       <div className="p-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 z-10">
         <form onSubmit={handleSubmit} className="flex gap-3">
           <div className="flex-1 relative group">
-             <input
-               className={clsx(
-                 "w-full bg-slate-100 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 outline-none focus:border-indigo-500/50 dark:focus:border-indigo-500/50 transition-all text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 shadow-inner",
-                 dir === 'rtl' ? "text-right" : "text-left"
-               )}
-               value={input}
-               onChange={handleInputChange}
-               placeholder={t('agent.placeholder')}
-               disabled={isLoading}
-             />
-             <div className="absolute inset-0 rounded-xl pointer-events-none border border-transparent group-focus-within:border-indigo-500/10 transition-colors"></div>
+            <input
+              className={clsx(
+                "w-full bg-slate-100 dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3.5 outline-none focus:border-indigo-500/50 dark:focus:border-indigo-500/50 transition-all text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 shadow-inner",
+                dir === 'rtl' ? "text-right" : "text-left"
+              )}
+              value={input}
+              onChange={handleInputChange}
+              placeholder={t('agent.placeholder')}
+              disabled={isLoading}
+            />
+            <div className="absolute inset-0 rounded-xl pointer-events-none border border-transparent group-focus-within:border-indigo-500/10 transition-colors"></div>
           </div>
           <button
             type="submit"
@@ -244,7 +249,7 @@ ${knowledgeContext}
           </button>
         </form>
         <p className="text-[9px] text-slate-400 mt-2 text-center font-medium opacity-60">
-           Secured via Local E2E Encryption • Powered by AI Knowledge Base
+          Secured via Local E2E Encryption • Powered by AI Knowledge Base
         </p>
       </div>
     </div>
