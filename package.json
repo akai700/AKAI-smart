@@ -9,9 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@ai-sdk/openai": "3.0.1",
+    "@ai-sdk/openai": "^3.0.50",
     "@ai-sdk/react": "^3.0.148",
-    "ai": "3.1.28",
+    "ai": "^6.0.146",
     "clsx": "^2.1.1",
     "firebase": "^12.11.0",
     "framer-motion": "^12.38.0",
