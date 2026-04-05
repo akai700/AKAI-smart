@@ -30,7 +30,7 @@ export default function AdminDashboard() {
           setTimeout(() => { 
             setIsTraining(false); 
             setTrainingProgress(0); 
-            alert('Knowledge base successfully re-indexed and trained!'); 
+            alert(t('admin.trainComplete')); 
           }, 500);
           return 100;
         }
@@ -40,10 +40,10 @@ export default function AdminDashboard() {
   };
 
   const stats = [
-    { label: t('admin.metrics.activeConvos') || 'Active Convos', value: "142", icon: Users, color: "text-blue-500", bg: "bg-blue-500/10" },
-    { label: t('admin.metrics.resolutionRate') || 'Resolution Rate', value: "94%", icon: CheckCircle, color: "text-emerald-500", bg: "bg-emerald-500/10" },
-    { label: t('admin.metrics.humanEscalations') || 'Human Escalations', value: "12", icon: AlertCircle, color: "text-amber-500", bg: "bg-amber-500/10" },
-    { label: t('admin.metrics.avgResponse') || 'Avg Response Time', value: "1.2s", icon: Clock, color: "text-purple-500", bg: "bg-purple-500/10" }
+    { label: t('admin.metrics.activeConvos'), value: "142", icon: Users, color: "text-blue-500", bg: "bg-blue-500/10" },
+    { label: t('admin.metrics.resolutionRate'), value: "94%", icon: CheckCircle, color: "text-emerald-500", bg: "bg-emerald-500/10" },
+    { label: t('admin.metrics.humanEscalations'), value: "12", icon: AlertCircle, color: "text-amber-500", bg: "bg-amber-500/10" },
+    { label: t('admin.metrics.avgResponse'), value: "1.2s", icon: Clock, color: "text-purple-500", bg: "bg-purple-500/10" }
   ];
 
   const recentChats = [
@@ -65,7 +65,7 @@ export default function AdminDashboard() {
             <div className="w-8 h-8 bg-indigo-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">
               AI
             </div>
-            <h1 className="font-semibold text-lg dark:text-white uppercase tracking-tight">{t('admin.console') || 'Support Console'}</h1>
+            <h1 className="font-semibold text-lg dark:text-white uppercase tracking-tight">{t('admin.console')}</h1>
           </div>
         </div>
         
@@ -77,7 +77,7 @@ export default function AdminDashboard() {
           >
             {isTraining && <div className="absolute left-0 top-0 bottom-0 bg-indigo-500 opacity-50" style={{ width: `${trainingProgress}%` }}></div>}
             <Database size={16} className={isTraining ? 'animate-pulse' : ''} />
-            <span className="relative z-10">{isTraining ? `Training... ${Math.min(trainingProgress, 100)}%` : (t('admin.train') || 'Train Knowledge Base')}</span>
+            <span className="relative z-10">{isTraining ? `${t('admin.training')} ${Math.min(trainingProgress, 100)}%` : t('admin.train')}</span>
           </button>
         </div>
       </nav>
@@ -88,11 +88,11 @@ export default function AdminDashboard() {
         <aside className="w-64 bg-white/50 dark:bg-slate-950/50 border-r border-slate-200 dark:border-slate-800 hidden lg:block">
           <div className="flex flex-col gap-2 p-4">
             {[
-              { id: 'overview', label: t('admin.overview') || 'Overview', icon: Activity },
-              { id: 'chats', label: t('admin.liveChats') || 'Live Chats', icon: Users },
-              { id: 'knowledge', label: t('admin.knowledgeBase') || 'Knowledge Base', icon: Database },
-              { id: 'analytics', label: t('admin.analytics') || 'Analytics', icon: TrendingUp },
-              { id: 'settings', label: t('admin.settings') || 'Settings', icon: Settings },
+              { id: 'overview', label: t('admin.overview'), icon: Activity },
+              { id: 'chats', label: t('admin.liveChats'), icon: Users },
+              { id: 'knowledge', label: t('admin.knowledgeBase'), icon: Database },
+              { id: 'analytics', label: t('admin.analytics'), icon: TrendingUp },
+              { id: 'settings', label: t('admin.settings'), icon: Settings },
             ].map(item => (
               <button
                 key={item.id}
@@ -118,8 +118,8 @@ export default function AdminDashboard() {
             transition={{ duration: 0.4 }}
           >
             <div className="mb-8">
-              <h2 className="text-2xl font-bold dark:text-white">{t('admin.dashboardTitle') || 'Admin Dashboard'}</h2>
-              <p className="text-slate-500 dark:text-slate-400 mt-1">{t('admin.dashboardSubtitle') || 'Monitor AI performance and handle human escalations.'}</p>
+              <h2 className="text-2xl font-bold dark:text-white">{t('admin.dashboardTitle')}</h2>
+              <p className="text-slate-500 dark:text-slate-400 mt-1">{t('admin.dashboardSubtitle')}</p>
             </div>
 
             {activeTab === 'overview' && (
@@ -144,8 +144,8 @@ export default function AdminDashboard() {
                 {/* Recent Conversations */}
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
                   <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
-                    <h3 className="font-semibold dark:text-white">{t('admin.recentEncounters') || 'Recent Encounters'}</h3>
-                    <button className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">{t('admin.viewAll') || 'View All'}</button>
+                    <h3 className="font-semibold dark:text-white">{t('admin.recentEncounters')}</h3>
+                    <button className="text-sm text-indigo-600 dark:text-indigo-400 hover:underline">{t('admin.viewAll')}</button>
                   </div>
                   
                   <div className="divide-y divide-slate-100 dark:divide-slate-800">
@@ -200,10 +200,10 @@ export default function AdminDashboard() {
                 {/* Chat Transcript View */}
                 <div className="w-2/3 p-6 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col relative">
                    <div className="border-b border-slate-200 dark:border-slate-800 pb-4 mb-4">
-                     <h3 className="font-semibold dark:text-white">Transcript: C-8470 (John D.)</h3>
+                     <h3 className="font-semibold dark:text-white">{t('admin.chatTranscript')}: C-8470 (John D.)</h3>
                      <p className="text-xs text-blue-500 mt-1 font-medium flex items-center gap-1">
                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse"></span>
-                       Currently Active with AI Agent
+                       {t('admin.activeWithAi')}
                      </p>
                    </div>
                    <div className="flex-1 space-y-4">
@@ -216,16 +216,16 @@ export default function AdminDashboard() {
                       {/* AI message */}
                       <div className="flex justify-end">
                         <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 p-3 rounded-2xl rounded-tr-sm text-sm max-w-[80%] shadow-sm">
-                           Hello John! I'd be happy to help. Can you provide the email address associated with your account?
+                           Hello John! I&apos;d be happy to help. Can you provide the email address associated with your account?
                         </div>
                       </div>
                    </div>
                    
                    <div className="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800">
                      <div className="flex gap-2">
-                       <input disabled className="flex-1 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-sm opacity-60 text-slate-500 cursor-not-allowed" placeholder="Take over conversation to reply..." />
+                       <input disabled className={`flex-1 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg px-4 py-2 text-sm opacity-60 text-slate-500 cursor-not-allowed ${dir === 'rtl' ? 'text-right' : 'text-left'}`} placeholder={t('admin.takeoverPlaceholder')} />
                        <button className="bg-slate-800 hover:bg-slate-900 dark:bg-slate-700 dark:hover:bg-slate-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition shadow-sm">
-                         Takeover
+                         {t('admin.takeover')}
                        </button>
                      </div>
                    </div>
@@ -237,23 +237,23 @@ export default function AdminDashboard() {
                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden p-6">
                  <div className="flex justify-between items-center mb-6">
                     <div>
-                      <h3 className="text-lg font-bold dark:text-white">Document Entries</h3>
-                      <p className="text-sm text-slate-500 mt-1">Manage the knowledge chunks your AI has access to.</p>
+                      <h3 className="text-lg font-bold dark:text-white">{t('admin.docEntries')}</h3>
+                      <p className="text-sm text-slate-500 mt-1">{t('admin.docManage')}</p>
                     </div>
                     <button className="bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-100 transition shadow-sm">
-                      + Add Entry
+                      {t('admin.addEntry')}
                     </button>
                  </div>
                  
                  <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
-                    {kbData.map((doc: any) => (
+                    {kbData.map((doc: { id: number; topic: string; question: string; answer: string; }) => (
                       <div key={doc.id} className="p-4 bg-slate-50/50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition">
                          <div className="flex gap-2 items-center mb-3">
                             <span className="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">{doc.topic}</span>
                             <h4 className="font-semibold text-sm dark:text-slate-100">{doc.question}</h4>
                          </div>
-                         <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed pl-1 border-l-2 border-slate-200 dark:border-slate-700 ml-1">
-                           "{doc.answer}"
+                         <p className={`text-sm text-slate-600 dark:text-slate-400 leading-relaxed ${dir === 'rtl' ? 'pr-2 border-r-2 ml-0 mr-1' : 'pl-2 border-l-2 ml-1'} border-slate-200 dark:border-slate-700`}>
+                           &quot;{doc.answer}&quot;
                          </p>
                       </div>
                     ))}
@@ -266,7 +266,7 @@ export default function AdminDashboard() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                    {/* Chart 1: Volume */}
                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
-                     <h3 className="font-semibold text-sm text-slate-500 dark:text-slate-400 mb-6 uppercase tracking-wider">Chat Volume (Weekly)</h3>
+                     <h3 className="font-semibold text-sm text-slate-500 dark:text-slate-400 mb-6 uppercase tracking-wider">{t('admin.chatVolume')}</h3>
                      <div className="flex items-end gap-3 h-48">
                        {[30, 45, 25, 60, 80, 50, 95].map((h, i) => (
                          <div key={i} className="flex-1 bg-indigo-500/10 dark:bg-indigo-500/20 rounded-t-md relative group flex flex-col justify-end">
@@ -275,24 +275,24 @@ export default function AdminDashboard() {
                        ))}
                      </div>
                      <div className="flex justify-between mt-4 text-xs font-medium text-slate-400">
-                       <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                       <span>{t('admin.days.mon')}</span><span>{t('admin.days.tue')}</span><span>{t('admin.days.wed')}</span><span>{t('admin.days.thu')}</span><span>{t('admin.days.fri')}</span><span>{t('admin.days.sat')}</span><span>{t('admin.days.sun')}</span>
                      </div>
                    </div>
                    
                    {/* Chart 2: Status Breakdown */}
                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm flex flex-col">
-                     <h3 className="font-semibold text-sm text-slate-500 dark:text-slate-400 mb-6 uppercase tracking-wider">Resolution Breakdown</h3>
+                     <h3 className="font-semibold text-sm text-slate-500 dark:text-slate-400 mb-6 uppercase tracking-wider">{t('admin.resolutionBreakdown')}</h3>
                      <div className="space-y-6 flex-1 justify-center flex flex-col">
                         <div>
-                           <div className="flex justify-between text-sm mb-2"><span className="dark:text-white font-medium">Resolved autonomously</span><span className="font-bold text-emerald-500">72%</span></div>
+                           <div className="flex justify-between text-sm mb-2"><span className="dark:text-white font-medium">{t('admin.resolvedAuto')}</span><span className="font-bold text-emerald-500">72%</span></div>
                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden"><div className="bg-emerald-500 h-full rounded-full" style={{ width: '72%' }}></div></div>
                         </div>
                         <div>
-                           <div className="flex justify-between text-sm mb-2"><span className="dark:text-white font-medium">Escalated to Human</span><span className="font-bold text-amber-500">18%</span></div>
+                           <div className="flex justify-between text-sm mb-2"><span className="dark:text-white font-medium">{t('admin.escalatedHuman')}</span><span className="font-bold text-amber-500">18%</span></div>
                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden"><div className="bg-amber-500 h-full rounded-full" style={{ width: '18%' }}></div></div>
                         </div>
                         <div>
-                           <div className="flex justify-between text-sm mb-2"><span className="dark:text-white font-medium">Dropped / Unresolved</span><span className="font-bold text-red-500">10%</span></div>
+                           <div className="flex justify-between text-sm mb-2"><span className="dark:text-white font-medium">{t('admin.droppedUnresolved')}</span><span className="font-bold text-red-500">10%</span></div>
                            <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2.5 overflow-hidden"><div className="bg-red-500 h-full rounded-full" style={{ width: '10%' }}></div></div>
                         </div>
                      </div>
@@ -304,32 +304,32 @@ export default function AdminDashboard() {
             {activeTab === 'settings' && (
               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm p-6 space-y-8 max-w-3xl">
                  <div>
-                    <h3 className="font-bold text-lg dark:text-white mb-1">Agent Behavior</h3>
-                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">Configure how the AI agent responds to users and triggers actions.</p>
+                    <h3 className="font-bold text-lg dark:text-white mb-1">{t('admin.agentBehavior')}</h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-6 border-b border-slate-100 dark:border-slate-800 pb-4">{t('admin.agentConfig')}</p>
                     
                     <div className="space-y-6">
                        <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
                           <div>
-                             <h4 className="font-semibold text-sm dark:text-white">Auto-Escalation</h4>
-                             <p className="text-xs text-slate-500 mt-1 leading-relaxed max-w-md">Automatically forward the chat session to a human agent if negative sentiment is detected in user messages.</p>
+                             <h4 className="font-semibold text-sm dark:text-white">{t('admin.autoEscalation')}</h4>
+                             <p className="text-xs text-slate-500 mt-1 leading-relaxed max-w-md">{t('admin.autoEscalationDesc')}</p>
                           </div>
-                          <button className="w-12 h-6 bg-indigo-500 rounded-full relative cursor-pointer shadow-inner"><div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 shadow-sm"></div></button>
+                          <button className={`w-12 h-6 bg-indigo-500 rounded-full relative cursor-pointer shadow-inner`}><div className={`w-4 h-4 bg-white rounded-full absolute top-1 ${dir === 'rtl' ? 'left-1' : 'right-1'} shadow-sm`}></div></button>
                        </div>
                        
                        <div className="flex justify-between items-center bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
                           <div>
-                             <h4 className="font-semibold text-sm dark:text-white">Strict Context Enforcement</h4>
-                             <p className="text-xs text-slate-500 mt-1 leading-relaxed max-w-md">Forces the AI to only answer using provided Knowledge Base content, rejecting general open-ended questions.</p>
+                             <h4 className="font-semibold text-sm dark:text-white">{t('admin.strictContext')}</h4>
+                             <p className="text-xs text-slate-500 mt-1 leading-relaxed max-w-md">{t('admin.strictContextDesc')}</p>
                           </div>
-                          <button className="w-12 h-6 bg-indigo-500 rounded-full relative cursor-pointer shadow-inner"><div className="w-4 h-4 bg-white rounded-full absolute top-1 right-1 shadow-sm"></div></button>
+                          <button className={`w-12 h-6 bg-indigo-500 rounded-full relative cursor-pointer shadow-inner`}><div className={`w-4 h-4 bg-white rounded-full absolute top-1 ${dir === 'rtl' ? 'left-1' : 'right-1'} shadow-sm`}></div></button>
                        </div>
                        
                        <div className="pt-4">
-                          <label className="block text-sm font-semibold dark:text-white mb-2">Greeting Configuration</label>
+                          <label className="block text-sm font-semibold dark:text-white mb-2">{t('admin.greetingConfig')}</label>
                           <textarea 
-                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm dark:text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition" 
+                            className={`w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-xl p-4 text-sm dark:text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition ${dir === 'rtl' ? 'text-right' : 'text-left'}`} 
                             rows={3} 
-                            defaultValue={"Hello! I'm your AI Support Agent. How can I help you today?"} 
+                            defaultValue={t('admin.greetingDefault')} 
                           />
                        </div>
                     </div>
@@ -337,7 +337,7 @@ export default function AdminDashboard() {
                  
                  <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-end">
                     <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-semibold text-sm transition shadow-md hover:shadow-lg">
-                      Save Changes
+                      {t('admin.saveChanges')}
                     </button>
                  </div>
               </div>
