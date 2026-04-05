@@ -1,0 +1,10 @@
+
+G:\AKAI\src\components\ChatInterface.tsx
+   43:6   warning  React Hook useEffect has a missing dependency: 'dict'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+   80:15  error    'chunk' is never reassigned. Use 'const' instead                                                         prefer-const
+   81:11  warning  'accumulatedText' is assigned a value but never used                                                     @typescript-eslint/no-unused-vars
+  108:21  error    Unexpected any. Specify a different type                                                                 @typescript-eslint/no-explicit-any
+
+✖ 4 problems (2 errors, 2 warnings)
+  1 error and 0 warnings potentially fixable with the `--fix` option.
+

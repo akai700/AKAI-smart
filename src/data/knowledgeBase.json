@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "topic": "shipping",
+    "question": "How long does shipping take?",
+    "answer": "Standard shipping usually takes 3-5 business days within the country. International shipping can take 10-15 business days depending on customs."
+  },
+  {
+    "id": 2,
+    "topic": "returns",
+    "question": "What is your return policy?",
+    "answer": "We offer a 30-day money-back guarantee. If you are not satisfied, simply return the item within 30 days of receipt in its original condition, and we will process a full refund."
+  },
+  {
+    "id": 3,
+    "topic": "support",
+    "question": "How can I contact human support directly?",
+    "answer": "You can request human assistance anytime by saying 'human' or 'escalate'. Alternatively, you can email us at support@example.com or call 1-800-123-4567 between 9 AM and 5 PM EST."
+  },
+  {
+    "id": 4,
+    "topic": "pricing",
+    "question": "Do you offer any discounts or promotions?",
+    "answer": "Yes! We run seasonal sales, and you can sign up for our newsletter to get a 10% discount code on your first purchase."
+  },
+  {
+    "id": 5,
+    "topic": "account",
+    "question": "How do I reset my password?",
+    "answer": "Go to the login page and click 'Forgot Password'. Enter the email associated with your account, and we will send you a reset link."
+  }
+]
