@@ -2,14 +2,14 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Users, Activity, Database, AlertCircle, TrendingUp, 
-  Settings, ArrowLeft, MoreVertical, CheckCircle, Clock
+  Settings, ArrowLeft, MoreVertical, CheckCircle, Clock, X, Save
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/context/LanguageContext';
-import kbData from '@/data/knowledgeBase.json';
+import initialKbData from '@/data/knowledgeBase.json';
 
 export default function AdminDashboard() {
   const { t } = useTranslation();
@@ -18,6 +18,11 @@ export default function AdminDashboard() {
   
   const [isTraining, setIsTraining] = useState(false);
   const [trainingProgress, setTrainingProgress] = useState(0);
+
+  // Knowledge Base State
+  const [kbDocs, setKbDocs] = useState(initialKbData);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [newEntry, setNewEntry] = useState({ topic: '', question: '', answer: '' });
 
   const handleTrainAction = () => {
     if(isTraining) return;
@@ -37,6 +42,20 @@ export default function AdminDashboard() {
         return prev + Math.floor(Math.random() * 15) + 5;
       });
     }, 400);
+  };
+
+  const handleAddEntry = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newEntry.topic || !newEntry.question || !newEntry.answer) return;
+    
+    const entry = {
+      id: Date.now(),
+      ...newEntry
+    };
+    
+    setKbDocs([entry, ...kbDocs]);
+    setNewEntry({ topic: '', question: '', answer: '' });
+    setIsModalOpen(false);
   };
 
   const stats = [
@@ -234,19 +253,22 @@ export default function AdminDashboard() {
             )}
 
             {activeTab === 'knowledge' && (
-               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden p-6">
+               <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden p-6 relative">
                  <div className="flex justify-between items-center mb-6">
                     <div>
                       <h3 className="text-lg font-bold dark:text-white">{t('admin.docEntries')}</h3>
                       <p className="text-sm text-slate-500 mt-1">{t('admin.docManage')}</p>
                     </div>
-                    <button className="bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-500/20 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-100 transition shadow-sm">
+                    <button 
+                      onClick={() => setIsModalOpen(true)}
+                      className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-indigo-700 transition shadow-md active:scale-95"
+                    >
                       {t('admin.addEntry')}
                     </button>
                  </div>
                  
                  <div className="space-y-4 max-h-[600px] overflow-y-auto pr-2 custom-scrollbar">
-                    {kbData.map((doc: { id: number; topic: string; question: string; answer: string; }) => (
+                    {kbDocs.map((doc: { id: number; topic: string; question: string; answer: string; }) => (
                       <div key={doc.id} className="p-4 bg-slate-50/50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 rounded-xl hover:shadow-md hover:border-slate-300 dark:hover:border-slate-700 transition">
                          <div className="flex gap-2 items-center mb-3">
                             <span className="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 px-2 py-0.5 rounded text-[10px] uppercase font-bold tracking-wider">{doc.topic}</span>
@@ -258,6 +280,83 @@ export default function AdminDashboard() {
                       </div>
                     ))}
                  </div>
+
+                 {/* ADD ENTRY MODAL */}
+                 <AnimatePresence>
+                   {isModalOpen && (
+                     <div className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+                        <motion.div 
+                          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+                          animate={{ opacity: 1, scale: 1, y: 0 }}
+                          exit={{ opacity: 0, scale: 0.95, y: 20 }}
+                          className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl w-full max-w-lg shadow-2xl p-6"
+                        >
+                           <div className="flex justify-between items-center mb-6">
+                              <h3 className="text-xl font-bold dark:text-white flex items-center gap-2">
+                                <Database size={20} className="text-indigo-600" />
+                                {t('admin.addEntry')}
+                              </h3>
+                              <button onClick={() => setIsModalOpen(false)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                                <X size={20} />
+                              </button>
+                           </div>
+
+                           <form onSubmit={handleAddEntry} className="space-y-4">
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">{t('admin.docEntries')} (Topic)</label>
+                                <input 
+                                  required
+                                  value={newEntry.topic}
+                                  onChange={(e) => setNewEntry({...newEntry, topic: e.target.value})}
+                                  placeholder="e.g. shipping, pricing..."
+                                  className={`w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm dark:text-white outline-none focus:ring-2 focus:ring-indigo-500/20 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
+                                />
+                              </div>
+
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Question</label>
+                                <input 
+                                  required
+                                  value={newEntry.question}
+                                  onChange={(e) => setNewEntry({...newEntry, question: e.target.value})}
+                                  placeholder="What do users usually ask?"
+                                  className={`w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm dark:text-white outline-none focus:ring-2 focus:ring-indigo-500/20 ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
+                                />
+                              </div>
+
+                              <div>
+                                <label className="block text-xs font-bold text-slate-500 uppercase tracking-widest mb-1.5 ml-1">Answer</label>
+                                <textarea 
+                                  required
+                                  rows={4}
+                                  value={newEntry.answer}
+                                  onChange={(e) => setNewEntry({...newEntry, answer: e.target.value})}
+                                  placeholder="Provide the AI with the source of truth answer..."
+                                  className={`w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-2.5 text-sm dark:text-white outline-none focus:ring-2 focus:ring-indigo-500/20 resize-none ${dir === 'rtl' ? 'text-right' : 'text-left'}`}
+                                />
+                              </div>
+
+                              <div className="pt-2 flex gap-3">
+                                 <button 
+                                   type="button" 
+                                   onClick={() => setIsModalOpen(false)}
+                                   className="flex-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-bold py-3 rounded-xl hover:bg-slate-200 transition active:scale-95 text-sm"
+                                 >
+                                   Cancel
+                                 </button>
+                                 <button 
+                                   type="submit"
+                                   className="flex-1 bg-indigo-600 text-white font-bold py-3 rounded-xl hover:bg-indigo-700 shadow-lg shadow-indigo-500/20 transition flex items-center justify-center gap-2 active:scale-95 text-sm"
+                                 >
+                                   <Save size={18} />
+                                   Save Entry
+                                 </button>
+                              </div>
+                           </form>
+                        </motion.div>
+                     </div>
+                   )}
+                 </AnimatePresence>
               </div>
             )}
 
