@@ -1,34 +1,53 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🤖 AKAI - AI Customer Support Agent
 
-## Getting Started
+AKAI is a professional, high-performance AI customer support system built with **Next.js**, featuring a local RAG (Retrieval Augmented Generation) pipeline and full Arabic/English localization.
 
-First, run the development server:
+## ✨ Key Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **🌍 Bi-directional Support (LTR/RTL)**: Full Arabic and English interface with automatic direction switching.
+- **🧠 Local AI (Ollama)**: Powered by local LLMs via Ollama, ensuring data privacy and zero API costs.
+- **📚 Integrated RAG**: Real-time context retrieval from a local Knowledge Base.
+- **🛡️ Admin Console**:
+  - Live Chat Monitoring
+  - Knowledge Base Management
+  - AI Analytics Dashboard
+  - Behavior Configuration
+- **🎨 Premium UI**: Dark/Light mode support, modern glassmorphism, and smooth Framer Motion animations.
+- **🚀 Static Hosting Ready**: Optimized for GitHub Pages or Firebase Hosting.
+
+## 🛠️ Getting Started
+
+### 1. Prerequisites
+- [Node.js](https://nodejs.org/) (v18+)
+- [Ollama](https://ollama.com/) (Running locally)
+
+### 2. Setup Ollama
+To allow your browser to talk to the local AI from a static site, you must set the allowed origins:
+```powershell
+# Windows PowerShell
+$env:OLLAMA_ORIGINS="*"; ollama serve
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Installation
+```bash
+git clone https://github.com/akai700/AKAI.git
+cd AKAI
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Run Development Server
+```bash
+npm run dev
+```
+Open [http://localhost:3000](http://localhost:3000) to see the result.
 
-## Learn More
+## 📦 Deployment
 
-To learn more about Next.js, take a look at the following resources:
+This project is configured for **Static Export**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1.  **Build**: `npm run build`
+2.  The static files will be in the `/out` directory.
+3.  Deploy to **GitHub Pages** or **Firebase Hosting**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📝 Configuration
+Knowledge base entries are stored in `src/data/knowledgeBase.json`. Add your own FAQs there to train the agent's context.
