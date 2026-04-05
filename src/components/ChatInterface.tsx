@@ -11,7 +11,7 @@ import { retrieveContext } from '@/lib/rag';
 
 // Import AI SDK components for browser usage
 import { createOpenAI } from '@ai-sdk/openai';
-import { CoreMessage, streamText } from 'ai';
+import { ModelMessage, streamText } from 'ai';
 
 type Message = { id: string; role: 'user' | 'assistant'; content: string; };
 
@@ -41,7 +41,6 @@ export default function ChatInterface() {
   const openai = createOpenAI({
     baseURL: 'http://localhost:11434/v1', // Still defaults to local Ollama for now
     apiKey: 'dummy_key_for_ollama',
-    dangerouslyAllowBrowser: true // Essential for static site frontend usage
   });
 
   useEffect(() => {
@@ -78,8 +77,8 @@ KNOWLEDGE BASE RETRIEVAL FOR CURRENT QUERY:
 ${knowledgeContext}
 `;
 
-      // 2. Map messages to CoreMessage format
-      const coreMessages: CoreMessage[] = currentMessages.map(m => ({
+      // 2. Map messages to ModelMessage format
+      const coreMessages: ModelMessage[] = currentMessages.map(m => ({
         role: m.role as 'user' | 'assistant',
         content: m.content
       }));
